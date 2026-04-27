@@ -1,0 +1,21 @@
+{
+  "name": "web3-screen-reader-reward-system",
+  "version": "1.0.0",
+  "description": "Monorepo: Chrome extension + Node.js backend for Solana-based screen reader data rewards",
+  "private": true,
+  "workspaces": [
+    "extension",
+    "backend"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "build": "npm run build --workspace=extension",
+    "dev:extension": "npm run dev --workspace=extension",
+    "dev:backend": "npm run dev --workspace=backend",
+    "start:backend": "npm run start --workspace=backend"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

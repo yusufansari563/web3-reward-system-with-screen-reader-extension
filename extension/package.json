@@ -1,0 +1,21 @@
+{
+  "name": "web3-screen-reader-extension",
+  "version": "1.0.0",
+  "description": "Chrome extension that rewards users with Solana tokens for sharing screen reader data",
+  "scripts": {
+    "build": "webpack --mode production",
+    "dev": "webpack --mode development --watch"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.91.6",
+    "bs58": "^5.0.0"
+  },
+  "devDependencies": {
+    "webpack": "^5.90.0",
+    "webpack-cli": "^5.1.4",
+    "copy-webpack-plugin": "^12.0.2",
+    "dotenv-webpack": "^8.0.1",
+    "stream-browserify": "^3.0.0",
+    "buffer": "^6.0.3"
+  }
+}

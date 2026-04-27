@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web3 Screen Reader Reward</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <span class="logo">🔊</span>
+      <div class="header-text">
+        <h1 class="title">Screen Reader Reward</h1>
+        <p class="subtitle">Powered by Solana</p>
+      </div>
+      <div class="status-indicator" id="statusDot" title="Connection status"></div>
+    </header>
+
+    <!-- Error Alert -->
+    <div class="alert alert-error" id="errorAlert" style="display:none;">
+      <span id="errorMessage"></span>
+      <button class="alert-close" id="closeAlert">×</button>
+    </div>
+
+    <!-- Success Alert -->
+    <div class="alert alert-success" id="successAlert" style="display:none;">
+      <span id="successMessage"></span>
+      <button class="alert-close" id="closeSuccessAlert">×</button>
+    </div>
+
+    <!-- Wallet Section -->
+    <section class="card" id="walletSection">
+      <h2 class="card-title">Wallet</h2>
+      <div id="walletDisconnected">
+        <p class="card-description">Connect your Phantom wallet to start earning rewards.</p>
+        <button class="btn btn-primary" id="connectWalletBtn">
+          <span>🦋</span> Connect Phantom Wallet
+        </button>
+        <p class="hint">Don't have Phantom? <a href="https://phantom.app" target="_blank" rel="noopener">Install it here</a></p>
+      </div>
+      <div id="walletConnected" style="display:none;">
+        <div class="wallet-info">
+          <span class="wallet-label">Connected:</span>
+          <span class="wallet-address" id="walletAddress"></span>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="disconnectWalletBtn">Disconnect</button>
+      </div>
+    </section>
+
+    <!-- Collection Toggle Section -->
+    <section class="card">
+      <h2 class="card-title">Data Sharing</h2>
+      <div class="toggle-row">
+        <div>
+          <span class="toggle-label">Share Accessibility Data</span>
+          <p class="toggle-description">Anonymously share screen reader events to earn SOL rewards.</p>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="collectionToggle" />
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="card">
+      <h2 class="card-title">Your Stats</h2>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-value" id="totalPublished">0</span>
+          <span class="stat-label">Events Published</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="totalRewards">0.000</span>
+          <span class="stat-label">Total Rewards (SOL)</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="pendingRewards">0</span>
+          <span class="stat-label">Pending Rewards</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="claimedToday">0</span>
+          <span class="stat-label">Claimed Today</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Actions Section -->
+    <section class="card">
+      <div class="actions-row">
+        <button class="btn btn-primary" id="publishBtn">
+          📤 Publish Data
+        </button>
+        <button class="btn btn-accent" id="claimRewardBtn" disabled>
+          💰 Claim Reward
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <a href="#" class="footer-link">Privacy Policy</a>
+      <span class="footer-sep">·</span>
+      <a href="https://solana.com" target="_blank" rel="noopener" class="footer-link">Solana Network</a>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
